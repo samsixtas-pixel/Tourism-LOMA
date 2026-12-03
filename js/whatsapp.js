@@ -484,3 +484,18 @@ document.addEventListener('DOMContentLoaded', initWhatsAppMicroInteraction);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* Only show an unobtrusive indicator on unusually slow page loads. */
+(() => {
+  if(document.readyState==='complete') return;
+  let badge;
+  const remove=()=>{clearTimeout(timer);clearTimeout(limit);badge?.remove();};
+  const timer=setTimeout(()=>{
+    if(document.readyState==='complete'||!document.body)return;
+    badge=document.createElement('div');badge.className='loma-slow-load';badge.setAttribute('role','status');
+    badge.innerHTML='<span class="loma-slow-art" aria-hidden="true"></span><span>Preparing your journey…</span>';
+    document.body.append(badge);
+  },900);
+  const limit=setTimeout(remove,8000);
+  window.addEventListener('load',remove,{once:true});
+})();
