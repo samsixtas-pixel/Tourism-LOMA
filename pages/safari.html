@@ -64,11 +64,11 @@
           </div>
         </div>
 
-        <div class="packages-grid">
+        <div class="container" style="margin-bottom:1.5rem"><label for="duration-filter">Safari duration</label> <select id="duration-filter" class="form-control"><option value="all">All durations</option><option value="short">Up to 7 days</option><option value="long">8 days or more</option></select><p id="filter-count" role="status"></p><p>Indicative prices per person; request a confirmed quote for your dates and group size.</p></div><div class="packages-grid">
           <!-- 1. 7-Day Northern Safari -->
-          <article class="tour-card">
+          <article class="tour-card" data-days="7">
             <div class="tour-card-image">
-              <img src="../assets/images/hero-kilimanjaro.jpg" alt="7-Day Northern Safari">
+              <img src="../assets/images/serengeti2.jpg" alt="7-Day Northern Safari">
             </div>
             <div class="tour-card-body">
               <h3 class="tour-card-title">7-Day Northern Safari</h3>
@@ -88,7 +88,7 @@
           </article>
 
           <!-- 2. 5-Day Big Five Explorer -->
-          <article class="tour-card">
+          <article class="tour-card" data-days="5">
             <div class="tour-card-image">
               <img src="../assets/images/elephant-with-baby.jpg" alt="5-Day Big Five Explorer">
             </div>
@@ -104,13 +104,13 @@
                   <span class="tour-card-price-label">From</span>
                   <div class="tour-card-price-val">$1,450 <span>/person</span></div>
                 </div>
-                <a href="../pages/contact.html" class="btn btn-dark btn-sm">Inquire &rarr;</a>
+                <a href="contact.html?trip=5-Day%20Big%20Five%20Safari" class="btn btn-dark btn-sm">Inquire &rarr;</a>
               </div>
             </div>
           </article>
 
           <!-- 3. 9-Day Great Migration Safari -->
-          <article class="tour-card">
+          <article class="tour-card" data-days="9">
             <div class="tour-card-image">
               <img src="../assets/images/ngorongoro-crater.jpg" alt="9-Day Great Migration Safari">
             </div>
@@ -126,13 +126,13 @@
                   <span class="tour-card-price-label">From</span>
                   <div class="tour-card-price-val">$2,450 <span>/person</span></div>
                 </div>
-                <a href="../pages/contact.html" class="btn btn-dark btn-sm">Inquire &rarr;</a>
+                <a href="contact.html?trip=9-Day%20Migration%20Crossing" class="btn btn-dark btn-sm">Inquire &rarr;</a>
               </div>
             </div>
           </article>
 
           <!-- 4. 10-Day Bush to Beach (Safari + Zanzibar) -->
-          <article class="tour-card">
+          <article class="tour-card" data-days="10">
             <div class="tour-card-image">
               <img src="../assets/images/ngorongoro.jpg" alt="10-Day Bush to Beach Safari & Zanzibar">
             </div>
@@ -148,7 +148,7 @@
                   <span class="tour-card-price-label">From</span>
                   <div class="tour-card-price-val">$2,790 <span>/person</span></div>
                 </div>
-                <a href="../pages/contact.html" class="btn btn-dark btn-sm">Inquire &rarr;</a>
+                <a href="contact.html?trip=10-Day%20Bush%20to%20Beach" class="btn btn-dark btn-sm">Inquire &rarr;</a>
               </div>
             </div>
           </article>
@@ -160,10 +160,10 @@
   <footer class="site-footer">
     <div class="container footer-bottom">
       <div>&copy; 2026 LOMA Adventures. "Explore More. Live the Journey."</div>
-      <div>[Licensed Tour Operator in Tanzania]</div>
+      <div>Arusha, Tanzania</div>
     </div>
   </footer>
 
   <script src="../js/whatsapp.js"></script>
-</body>
+<script>const filter=document.getElementById('duration-filter');function filterTours(){let n=0;document.querySelectorAll('.tour-card[data-days]').forEach(c=>{const d=Number(c.dataset.days);c.hidden=!(filter.value==='all'||(filter.value==='short'?d<=7:d>=8));c.style.display=c.hidden?'none':'';if(!c.hidden)n++});document.getElementById('filter-count').textContent=n+' itineraries';}filter.addEventListener('change',filterTours);filterTours();</script></body>
 </html>
