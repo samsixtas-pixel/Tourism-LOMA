@@ -1218,3 +1218,8 @@ textarea.form-control {
 .loma-currency-control a { text-decoration:underline; font-size:.75rem; }
 /* Home hero sits beneath a fixed header; keep the selector below it. */
 body:has(.hero-section) main > .loma-currency-control { margin-top:var(--header-height-mobile,80px); }
+
+.loma-slow-load{position:fixed;bottom:1rem;left:1rem;z-index:1000;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;background:#183a2c;color:#fff;border-radius:12px;box-shadow:0 6px 24px #0003;font-size:.85rem;pointer-events:none;max-width:calc(100vw - 2rem)}
+.loma-slow-art{width:48px;height:36px;flex:none;border-radius:50% 50% 8px 8px;background:radial-gradient(circle at 50% 40%,#f6c56b 0 22%,transparent 24%),linear-gradient(165deg,transparent 65%,#203e2e 66%),linear-gradient(#a75b38,#edbd72);animation:loma-sunset 1.8s ease-in-out infinite alternate}
+@keyframes loma-sunset{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.loma-slow-art{animation:none}}
