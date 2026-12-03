@@ -84,7 +84,7 @@
       font-size: 0.85rem;
     }
   </style>
-</head>
+<style>@media(max-width:767px){.loma-tour-layout{grid-template-columns:minmax(0,1fr)!important}}@media print{header,footer,button,iframe,#loma-currency-control{display:none!important}.loma-tour-layout{display:block!important}.itinerary-day-card{break-inside:avoid}main{padding:0!important}}</style></head>
 <body data-tour-title="7-Day Northern Safari">
 
   <!-- Header -->
@@ -150,7 +150,7 @@
 
     <!-- Maudhui ya Ratiba na Bei -->
     <section style="padding: var(--space-3xl) 0; background: var(--color-bg);">
-      <div class="container" style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-2xl);">
+      <div class="container loma-tour-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-2xl);">
         
         <div>
           <h2 style="margin-bottom: var(--space-md); color: var(--color-primary-dark);">Tour Overview</h2>
@@ -242,11 +242,11 @@
             </div>
 
             <p style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 1.5rem;">
-              Customizable according to lodge category (Comfort, Luxury, or Ultra-Luxury Tented). Guaranteed departure with private vehicle.
+              Customizable according to lodge category (Comfort, Luxury, or Ultra-Luxury Tented). Departure, vehicle and accommodation subject to written confirmation.
             </p>
 
             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-              <a href="../pages/contact.html" class="btn btn-primary" style="width: 100%;">
+              <a href="../pages/contact.html?trip=7-Day%20Northern%20Safari" class="btn btn-primary" style="width: 100%;">
                 Request Detailed Quote
               </a>
               <button type="button" onclick="openWhatsAppChat('7-Day Northern Safari Package')" class="btn btn-dark" style="width: 100%;">
@@ -255,21 +255,21 @@
             </div>
 
             <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--color-border); font-size: 0.75rem; color: var(--color-text-muted);">
-              Best Price Guarantee directly from local Tanzanian operator. Zero middleman markups.
+              Indicative price only. Confirm inclusions, dates and final price before payment.
             </div>
           </div>
         </div>
 
       </div>
     </section>
-  </main>
+  <section class="container" style="padding-block:2rem"><h2>Explore the northern circuit</h2><p>Approximate destination locations, not a confirmed driving route. Your guide will confirm access and travel times.</p><iframe title="Northern Tanzania safari map" src="https://maps.google.com/maps?q=Ngorongoro%2C%20Tanzania&amp;z=7&amp;output=embed" loading="lazy" style="width:100%;height:380px;border:0" allowfullscreen></iframe><p><a href="https://www.google.com/maps/dir/Arusha/Tarangire+National+Park/Ngorongoro+Crater/Serengeti+National+Park/" target="_blank" rel="noopener noreferrer">Explore approximate route in Google Maps</a></p><button class="btn btn-primary" type="button" onclick="window.print()">Print / save itinerary as PDF</button></section></main>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom">
         <div>&copy; 2026 LOMA Adventures. "Explore More. Live the Journey."</div>
-        <div>[Licensed Tour Operator in Tanzania]</div>
+        <div>Arusha, Tanzania</div>
       </div>
     </div>
   </footer>
