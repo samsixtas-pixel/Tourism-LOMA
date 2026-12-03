@@ -84,7 +84,7 @@
 
               <div class="form-group">
                 <label class="form-label" for="whatsappNumber">WhatsApp (Optional)</label>
-                <input type="tel +255 752 610 756" id="whatsappNumber" name="whatsappNumber" class="form-control" placeholder="+1 (555) 000-0000">
+                <input type="tel" autocomplete="tel" id="whatsappNumber" name="whatsappNumber" class="form-control" placeholder="+1 (555) 000-0000">
               </div>
             </div>
 
@@ -146,12 +146,12 @@
             <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.9rem; color: var(--color-text-main);">
               <div>
                 <strong>Base Operations Office:</strong><br>
-                Arusha, Tanzania [OFFICE ADDRESS]
+                Arusha, Tanzania — contact us to confirm the meeting point.
               </div>
 
               <div>
                 <strong>Email Inquiries:</strong><br>
-                <a>info.lomaadventures@gmail.com</a>
+                <a href="mailto:info.lomaadventures@gmail.com">info.lomaadventures@gmail.com</a>
               </div>
 
               <div>
@@ -184,12 +184,27 @@
 
       </div>
     </section>
-  </main>
+  <section class="container" aria-labelledby="loma-location-title" style="padding-block:2rem 3rem">
+<h2 id="loma-location-title">Find us in Arusha</h2>
+<p>Explore our base city in northern Tanzania. This map shows Arusha generally, not a verified office pin. Please confirm your meeting point with our team before travelling.</p>
+<details style="margin-block:1rem"><summary>Show interactive Google map</summary>
+<iframe title="Google Maps — Arusha city overview" src="https://maps.google.com/maps?q=Arusha%2C%20Tanzania&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:340px;border:0;border-radius:12px;margin-top:1rem" allowfullscreen></iframe></details>
+<div style="display:flex;flex-wrap:wrap;gap:.75rem">
+<a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Arusha%2C%20Tanzania" target="_blank" rel="noopener noreferrer">Explore Arusha on Google Maps</a>
+<a class="btn btn-outline-dark" href="https://maps.apple.com/?q=Arusha%2C%20Tanzania" target="_blank" rel="noopener noreferrer">Open Apple Maps</a>
+</div>
+</section>
+<section class="container" aria-labelledby="payment-title" style="padding-block:1rem 3rem">
+<h2 id="payment-title">Payment enquiries</h2>
+<p>Ask our team which payment methods are available for your itinerary, the deposit required and the final settlement currency before sending money.</p>
+<button type="button" class="btn btn-outline-dark" onclick="openWhatsAppChat('Payment methods and deposit terms')">Ask about payment options</button>
+</section>
+</main>
 
   <footer class="site-footer">
     <div class="container footer-bottom">
       <div>&copy; 2026 LOMA Adventures. "Explore More. Live the Journey."</div>
-      <div>[Licensed Tour Operator in Tanzania]</div>
+      <div>Arusha, Tanzania</div>
     </div>
   </footer>
 
