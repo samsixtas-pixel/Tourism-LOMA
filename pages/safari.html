@@ -20,22 +20,22 @@
   <!-- Header -->
   <header class="site-header scrolled">
     <div class="container header-container">
-      <a href="../index.html" class="brand-logo" aria-label="LOMA Adventures">
+      <a href="../index.html" class="brand-logo">
         <img src="../assets/images/logo.png" alt="LOMA Adventures" width="180" height="62">
       </a>
       <nav class="desktop-nav">
         <a href="../index.html" class="nav-link">Home</a>
-        <a href="safari.html" class="nav-link active">Safari</a>
-        <a href="kilimanjaro.html" class="nav-link">Kilimanjaro</a>
-        <a href="zanzibar.html" class="nav-link">Zanzibar</a>
-        <a href="destinations.html" class="nav-link">Destinations</a>
-        <a href="travel-guide.html" class="nav-link">Travel Guide</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="../pages/safari.html" aria-current="page" class="nav-link">Safari</a>
+        <a href="../pages/kilimanjaro.html" class="nav-link">Kilimanjaro</a>
+        <a href="../pages/zanzibar.html" class="nav-link">Zanzibar</a>
+        <a href="../pages/destinations.html" class="nav-link">Destinations</a>
+        <a href="../pages/travel-guide.html" class="nav-link">Travel Guide</a>
+        <a href="../pages/about.html" class="nav-link">About Us</a>
+        <a href="../pages/contact.html" class="nav-link">Contact</a>
       </nav>
       <details class="loma-page-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="../index.html">Home</a><a href="../pages/safari.html" aria-current="page">Safari</a><a href="../pages/kilimanjaro.html">Kilimanjaro</a><a href="../pages/zanzibar.html">Zanzibar</a><a href="../pages/destinations.html">Destinations</a><a href="../pages/travel-guide.html">Travel Guide</a><a href="../pages/about.html">About Us</a><a href="../pages/contact.html">Contact</a></nav></details>
       <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm">Plan Your Safari</a>
+        <a href="../pages/contact.html" class="btn btn-primary btn-sm">Plan Your Trip</a>
       </div>
     </div>
   </header>
@@ -157,12 +157,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-bottom">
-      <div>&copy; 2026 LOMA Adventures. "Explore More. Live the Journey."</div>
-      <div>Arusha, Tanzania</div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="container loma-story-links"><h2>LOMA Adventures</h2><p>Arusha, Tanzania</p><div><a href="../pages/safari.html">Safaris</a><a href="../pages/destinations.html">Destinations</a><a href="../pages/about.html">About us</a><a href="../pages/contact.html">Contact</a><a href="https://www.tanzaniaparks.go.tz/">TANAPA park information</a></div><p>&copy; 2026 LOMA Adventures</p></div></footer>
 
   <script src="../js/whatsapp.js"></script>
 <script>const filter=document.getElementById('duration-filter');function filterTours(){let n=0;document.querySelectorAll('.tour-card[data-days]').forEach(c=>{const d=Number(c.dataset.days);c.hidden=!(filter.value==='all'||(filter.value==='short'?d<=7:d>=8));c.style.display=c.hidden?'none':'';if(!c.hidden)n++});document.getElementById('filter-count').textContent=n+' itineraries';}filter.addEventListener('change',filterTours);filterTours();</script></body>
