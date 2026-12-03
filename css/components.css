@@ -1212,3 +1212,9 @@ textarea.form-control {
     transform: none;
   }
 }
+.loma-currency-control { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem 1rem; padding:.75rem 1rem; background:#f5efe4; color:#203d32; font-size:.875rem; }
+.loma-currency-control select { min-height:44px; padding:.4rem .75rem; border:1px solid #879574; border-radius:6px; background:white; color:#203d32; }
+.loma-currency-control small { font-size:.8rem; }
+.loma-currency-control a { text-decoration:underline; font-size:.75rem; }
+/* Home hero sits beneath a fixed header; keep the selector below it. */
+body:has(.hero-section) main > .loma-currency-control { margin-top:var(--header-height-mobile,80px); }
