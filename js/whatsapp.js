@@ -407,3 +407,96 @@ window.showWhatsAppRedirectModal = showWhatsAppRedirectModal;
 window.hideWhatsAppRedirectModal = hideWhatsAppRedirectModal;
 
 document.addEventListener('DOMContentLoaded', initWhatsAppMicroInteraction);
+
+
+/* Site-wide display currency; USD remains the original quotation basis. */
+(() => {
+  const supported = ['USD','TZS','EUR','GBP','KES','ZAR','CAD','AUD','INR','AED','CHF','JPY'];
+  const key = 'loma-display-currency';
+  const cacheKey = 'loma-fx-usd-v1';
+  const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const save = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
+  const originals = new WeakMap();
+  let currency = 'USD', rates = {USD:1}, updated = '', select, status, observer;
+  const pattern = /(?:US\$|\$|USD\s+)(\d[\d,]*(?:\.\d{1,2})?)(?![\d.])/g;
+  const format = n => new Intl.NumberFormat('en',{style:'currency',currency,currencyDisplay:'code',maximumFractionDigits:0}).format(n*rates[currency]);
+  function render() {
+    if (!document.body) return;
+    observer?.disconnect();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node=walker.nextNode())) {
+      const parent=node.parentElement;
+      if (!parent || parent.closest('script,style,textarea,input,select,option,[contenteditable],#loma-currency-control')) continue;
+      let entry=originals.get(node);
+      if (!entry || node.data!==entry.rendered) entry={source:node.data,rendered:node.data};
+      pattern.lastIndex=0;
+      if (!pattern.test(entry.source)) continue;
+      pattern.lastIndex=0;
+      const next=currency==='USD'?entry.source:entry.source.replace(pattern,(_,amount)=>format(Number(amount.replace(/,/g,''))));
+      entry.rendered=next; originals.set(node,entry);
+      if(node.data!==next) node.data=next;
+    }
+    observer?.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  async function loadRates() {
+    let cached;
+    try { cached=JSON.parse(read(cacheKey)||'null'); } catch {}
+    if(cached && Date.now()-cached.saved<86400000 && cached.rates?.USD===1) {
+      rates=cached.rates; updated=cached.updated; return;
+    }
+    const response=await fetch('https://open.er-api.com/v6/latest/USD',{signal:AbortSignal.timeout(8000)});
+    if(!response.ok) throw Error('FX unavailable');
+    const data=await response.json();
+    if(data.result!=='success'||data.rates?.USD!==1) throw Error('Invalid FX response');
+    rates=data.rates; updated=new Date(data.time_last_update_unix*1000).toISOString().slice(0,10);
+    save(cacheKey,JSON.stringify({rates,updated,saved:Date.now()}));
+  }
+  let request=0;
+  async function choose(value) {
+    const token=++request;
+    if(!supported.includes(value)) value='USD';
+    if(value!=='USD') {
+      status.textContent='Loading exchange rates…';
+      try { await loadRates(); if(!Number.isFinite(rates[value])||rates[value]<=0) throw Error('Missing rate'); }
+      catch { if(token!==request)return; currency='USD'; select.value='USD'; status.textContent='Exchange rates unavailable. Showing original USD prices.'; render(); return; }
+    }
+    if(token!==request)return;
+    currency=value; select.value=value; save(key,value);
+    status.textContent=value==='USD'?'Prices shown in USD; final quote confirmed by LOMA.':'Estimated conversion · rates '+updated+' · final quote confirmed by LOMA.';
+    render();
+  }
+  function init() {
+    if(document.getElementById('loma-currency-control'))return;
+    const box=document.createElement('div'); box.id='loma-currency-control'; box.className='loma-currency-control';
+    const label=document.createElement('label'); label.htmlFor='loma-currency'; label.textContent='Display currency';
+    select=document.createElement('select'); select.id='loma-currency'; select.setAttribute('aria-describedby','loma-currency-status');
+    supported.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;select.append(o);});
+    status=document.createElement('small');status.id='loma-currency-status';status.setAttribute('role','status');
+    const credit=document.createElement('a');credit.href='https://www.exchangerate-api.com';credit.textContent='Rates by ExchangeRate-API';credit.rel='noopener noreferrer';
+    box.append(label,select,status,credit);
+    const main=document.querySelector('main'); const footer=document.querySelector('footer');
+    if(/\/contact\.html$/.test(location.pathname)){ const target=document.querySelector('#lomaTripInquiryForm'); if(target)target.before(box);else if(main)main.append(box);else document.body.append(box); }
+    select.addEventListener('change',()=>choose(select.value));
+    document.querySelectorAll('.loma-page-menu summary').forEach(el=>el.setAttribute('aria-label','Toggle mobile navigation'));
+    let queued=false;
+    observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render();});}});
+    render(); choose(read(key)||'USD');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+/* Only show an unobtrusive indicator on unusually slow page loads. */
+(() => {
+  if(document.readyState==='complete') return;
+  let badge;
+  const remove=()=>{clearTimeout(timer);clearTimeout(limit);badge?.remove();};
+  const timer=setTimeout(()=>{
+    if(document.readyState==='complete'||!document.body)return;
+    badge=document.createElement('div');badge.className='loma-slow-load';badge.setAttribute('role','status');
+    badge.innerHTML='<span class="loma-slow-art" aria-hidden="true"></span><span>Preparing your journey…</span>';
+    document.body.append(badge);
+  },900);
+  const limit=setTimeout(remove,8000);
+  window.addEventListener('load',remove,{once:true});
+})();

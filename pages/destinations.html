@@ -24,16 +24,17 @@
       </a>
       <nav class="desktop-nav">
         <a href="../index.html" class="nav-link">Home</a>
-        <a href="safari.html" class="nav-link">Safari</a>
-        <a href="kilimanjaro.html" class="nav-link">Kilimanjaro</a>
-        <a href="zanzibar.html" class="nav-link">Zanzibar</a>
-        <a href="destinations.html" class="nav-link active">Destinations</a>
-        <a href="travel-guide.html" class="nav-link">Travel Guide</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="../pages/safari.html" class="nav-link">Safari</a>
+        <a href="../pages/kilimanjaro.html" class="nav-link">Kilimanjaro</a>
+        <a href="../pages/zanzibar.html" class="nav-link">Zanzibar</a>
+        <a href="../pages/destinations.html" aria-current="page" class="nav-link">Destinations</a>
+        <a href="../pages/travel-guide.html" class="nav-link">Travel Guide</a>
+        <a href="../pages/about.html" class="nav-link">About Us</a>
+        <a href="../pages/contact.html" class="nav-link">Contact</a>
       </nav>
+      <details class="loma-page-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="../index.html">Home</a><a href="../pages/safari.html">Safari</a><a href="../pages/kilimanjaro.html">Kilimanjaro</a><a href="../pages/zanzibar.html">Zanzibar</a><a href="../pages/destinations.html" aria-current="page">Destinations</a><a href="../pages/travel-guide.html">Travel Guide</a><a href="../pages/about.html">About Us</a><a href="../pages/contact.html">Contact</a></nav></details>
       <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm">Plan Your Trip</a>
+        <a href="../pages/contact.html" class="btn btn-primary btn-sm">Plan Your Trip</a>
       </div>
     </div>
   </header>
@@ -48,7 +49,7 @@
         <p style="color: rgba(255,255,255,0.9); font-size: 1.15rem;">
           Explore the world's most celebrated national parks and marine sanctuaries with certified local safari guides.
         </p>
-      </div>
+      </div></div>
     </section>
 
     <!-- Maeneo kwa Urefu (Local 4K Assets) -->
@@ -56,11 +57,11 @@
       <div class="container" style="display: flex; flex-direction: column; gap: var(--space-3xl);">
 
         <!-- 1. Serengeti -->
-        <div id="serengeti" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; background: #fff; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
-          <div style="aspect-ratio: 4/3; overflow: hidden;">
+        <div id="serengeti" class="loma-destination-feature" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; background: #fff; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+          <div class="loma-destination-photo" style="aspect-ratio: 4/3; overflow: hidden;">
             <img src="../assets/images/serengeti2.jpg" alt="Serengeti Lions" style="width: 100%; height: 100%; object-fit: cover;">
           </div>
-          <div style="padding: var(--space-2xl);">
+          <div class="loma-destination-copy" style="padding: var(--space-2xl);">
             <span class="section-eyebrow">UNESCO World Heritage Site</span>
             <h2 style="color: var(--color-primary-dark); margin-bottom: 0.75rem;">Serengeti National Park</h2>
             <p style="font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 1.25rem;">
@@ -69,13 +70,13 @@
             <div style="font-size: 0.8rem; color: var(--color-primary-dark); margin-bottom: 1.5rem;">
               <strong>Highlight:</strong> River crossings (Jul-Oct) & Calving season (Jan-Feb).
             </div>
-            <a href="../tours/7-day-northern-safari.html" class="btn btn-dark btn-sm">Explore Serengeti Safaris &rarr;</a>
+            <a href="serengeti.html" class="btn btn-dark btn-sm">Explore Serengeti National Park &rarr;</a>
           </div>
         </div>
 
         <!-- 2. Ngorongoro Crater -->
-        <div id="ngorongoro" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; background: #fff; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
-          <div style="padding: var(--space-2xl); order: 2;">
+        <div id="ngorongoro" class="loma-destination-feature" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; background: #fff; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+          <div class="loma-destination-copy" style="padding: var(--space-2xl); order: 2;">
             <span class="section-eyebrow">The World's Largest Intact Caldera</span>
             <h2 style="color: var(--color-primary-dark); margin-bottom: 0.75rem;">Ngorongoro Crater</h2>
             <p style="font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 1.25rem;">
@@ -84,19 +85,19 @@
             <div style="font-size: 0.8rem; color: var(--color-primary-dark); margin-bottom: 1.5rem;">
               <strong>Highlight:</strong> Year-round Big Five sightings on the crater floor.
             </div>
-            <a href="../tours/7-day-northern-safari.html" class="btn btn-dark btn-sm">Explore Ngorongoro Tours &rarr;</a>
+            <a href="ngorongoro.html" class="btn btn-dark btn-sm">Explore Ngorongoro Crater &rarr;</a>
           </div>
-          <div style="aspect-ratio: 4/3; overflow: hidden; order: 1;">
+          <div class="loma-destination-photo" style="aspect-ratio: 4/3; overflow: hidden; order: 1;">
             <img src="../assets/images/ngorongoro-crater.jpg" alt="Ngorongoro Crater" style="width: 100%; height: 100%; object-fit: cover;">
           </div>
         </div>
 
         <!-- 3. Tarangire -->
-        <div id="tarangire" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; background: #fff; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
-          <div style="aspect-ratio: 4/3; overflow: hidden;">
+        <div id="tarangire" class="loma-destination-feature" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; background: #fff; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+          <div class="loma-destination-photo" style="aspect-ratio: 4/3; overflow: hidden;">
             <img src="../assets/images/tarangire-elephants.jpg" alt="Tarangire Elephants" style="width: 100%; height: 100%; object-fit: cover;">
           </div>
-          <div style="padding: var(--space-2xl);">
+          <div class="loma-destination-copy" style="padding: var(--space-2xl);">
             <span class="section-eyebrow">The Elephant Sanctuary</span>
             <h2 style="color: var(--color-primary-dark); margin-bottom: 0.75rem;">Tarangire National Park</h2>
             <p style="font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 1.25rem;">
@@ -105,20 +106,15 @@
             <div style="font-size: 0.8rem; color: var(--color-primary-dark); margin-bottom: 1.5rem;">
               <strong>Highlight:</strong> Giant elephant herds and exceptional bird watching (550+ species).
             </div>
-            <a href="../tours/7-day-northern-safari.html" class="btn btn-dark btn-sm">Tarangire Itineraries &rarr;</a>
+            <a href="tarangire.html" class="btn btn-dark btn-sm">Explore Tarangire National Park &rarr;</a>
           </div>
         </div>
 
       </div>
     </section>
-  </main>
+  <section class="container loma-story-links"><h2>More places to explore</h2><div><a href="lake-manyara.html">Lake Manyara National Park</a><a href="arusha-national-park.html">Arusha National Park</a><a href="mikumi.html">Mikumi National Park</a><a href="nyerere.html">Nyerere National Park</a><a href="ruaha.html">Ruaha National Park</a></div></section></main>
 
-  <footer class="site-footer">
-    <div class="container footer-bottom">
-      <div>&copy; 2026 LOMA Adventures. "Explore More. Live the Journey."</div>
-      <div>[Licensed Tour Operator in Tanzania]</div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="container loma-story-links"><h2>LOMA Adventures</h2><p>Arusha, Tanzania</p><div><a href="../pages/safari.html">Safaris</a><a href="../pages/destinations.html">Destinations</a><a href="../pages/about.html">About us</a><a href="../pages/contact.html">Contact</a><a href="https://www.tanzaniaparks.go.tz/">TANAPA park information</a></div><p>&copy; 2026 LOMA Adventures</p></div></footer>
 
   <script src="../js/whatsapp.js"></script>
 </body>

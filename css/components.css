@@ -1212,3 +1212,37 @@ textarea.form-control {
     transform: none;
   }
 }
+.loma-currency-control { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem 1rem; padding:.75rem 1rem; background:#f5efe4; color:#203d32; font-size:.875rem; }
+.loma-currency-control select { min-height:44px; padding:.4rem .75rem; border:1px solid #879574; border-radius:6px; background:white; color:#203d32; }
+.loma-currency-control small { font-size:.8rem; }
+.loma-currency-control a { text-decoration:underline; font-size:.75rem; }
+/* Home hero sits beneath a fixed header; keep the selector below it. */
+body:has(.hero-section) main > .loma-currency-control { margin-top:var(--header-height-mobile,80px); }
+
+.loma-slow-load{position:fixed;bottom:1rem;left:1rem;z-index:1000;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;background:#183a2c;color:#fff;border-radius:12px;box-shadow:0 6px 24px #0003;font-size:.85rem;pointer-events:none;max-width:calc(100vw - 2rem)}
+.loma-slow-art{width:48px;height:36px;flex:none;border-radius:50% 50% 8px 8px;background:radial-gradient(circle at 50% 40%,#f6c56b 0 22%,transparent 24%),linear-gradient(165deg,transparent 65%,#203e2e 66%),linear-gradient(#a75b38,#edbd72);animation:loma-sunset 1.8s ease-in-out infinite alternate}
+@keyframes loma-sunset{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.loma-slow-art{animation:none}}
+
+.loma-about-hero{padding:clamp(3rem,8vw,7rem) 0;background:#203d32;color:#fff}
+.loma-about-hero h1{color:#fff;max-width:18ch;font-size:clamp(2.4rem,6vw,4.5rem)}
+.loma-about-hero p{max-width:55ch;color:#f1e8d8}
+.loma-about-hero .section-eyebrow{color:#e7d8bf}
+.loma-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,5rem);padding-block:clamp(3rem,7vw,6rem)}
+.loma-story img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.loma-story p{margin:1rem 0;line-height:1.8}
+.loma-team-section{background:#f5efe4;padding:clamp(3rem,7vw,6rem) 0}
+.loma-team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+.loma-team-card{background:#fff;border-radius:8px;overflow:hidden}
+.loma-team-portrait{aspect-ratio:4/5;display:grid;place-items:center;color:#203d32;font-size:.85rem;text-align:center;padding:.5rem}
+.loma-team-portrait:has(img){padding:0}
+.loma-team-portrait img{width:100%;height:100%;object-fit:cover}
+.tone-1{background:#d9dfd0}.tone-2{background:#e7d8bf}.tone-3{background:#dfb9a3}.tone-4{background:#d5d9c1}
+.loma-team-copy{padding:1.2rem}.loma-team-copy h3{font-size:1.2rem;margin-bottom:.4rem}
+.loma-story-links{padding-block:3rem}.loma-story-links div{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1rem}.loma-story-links a{text-decoration:underline}
+@media(max-width:900px){.loma-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.loma-story{grid-template-columns:1fr}}
+@media(max-width:380px){.loma-team-grid{grid-template-columns:1fr}}
+/* Native mobile navigation fallback, usable without JavaScript. */
+.loma-page-menu{display:none}
+@media(max-width:1023px){.loma-page-menu{display:block;position:relative;margin-left:auto}.loma-page-menu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:.5rem .8rem;border:1px solid #879574;border-radius:6px;color:#203d32;background:#fff}.loma-page-menu nav{position:absolute;right:0;top:100%;width:min(280px,85vw);max-height:70vh;overflow:auto;background:#fff;box-shadow:0 8px 24px #0003;border-radius:8px;padding:.5rem;display:grid}.loma-page-menu nav a{padding:.65rem;color:#203d32;min-height:44px}.loma-page-menu nav a[aria-current=page]{font-weight:700;background:#f1e8d8}}

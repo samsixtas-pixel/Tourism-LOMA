@@ -26,6 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (contactForm) {
+    const trip = new URLSearchParams(location.search).get('trip');
+    if (trip) contactForm.elements.message.value = 'Interested in: ' + trip.slice(0,160);
+    const transfer = new URLSearchParams(location.search).get('transfer');
+    if (transfer) contactForm.elements.message.value = 'Airport transfer enquiry: please confirm airport, date, flight and passenger count.';
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
@@ -82,21 +86,21 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
       }
 
-      setTimeout(() => {
+      {
         window.sendWhatsAppMessage(waMessage);
 
         if (submitBtn && original !== null) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = original;
         }
-        contactForm.reset();
+        // Preserve enquiry until the customer actually sends it.
 
         showFeedback(
           formFeedback,
           'success',
           'Asante sana! Your inquiry has been prepared and opened in WhatsApp. If it did not open automatically, please tap the WhatsApp icon on this page to continue.'
         );
-      }, 600);
+      }
     });
   }
 
@@ -108,9 +112,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (input && input.value) {
         const btn = newsletterForm.querySelector('button');
         const orig = btn.innerText;
-        btn.innerText = 'Subscribed!';
+        btn.innerText = 'Email signup not yet available';
         btn.style.backgroundColor = 'var(--color-success)';
-        input.value = '';
+        // No subscription is stored by this static frontend.
         setTimeout(() => {
           btn.innerText = orig;
           btn.style.backgroundColor = '';

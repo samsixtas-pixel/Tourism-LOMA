@@ -47,3 +47,19 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Editorial photography motion; wooden-frame gallery is deliberately excluded. */
+@media (prefers-reduced-motion: no-preference) {
+  .loma-story img, .loma-team-portrait img, .destination-card img {
+    transition: transform .65s cubic-bezier(.2,.65,.3,1), filter .65s ease;
+  }
+  .loma-story img { animation: loma-photo-arrival .8s ease-out both; }
+  @keyframes loma-photo-arrival { from { opacity:.65; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  @media (hover:hover) and (pointer:fine) {
+    .destination-card:hover img, .loma-team-card:hover .loma-team-portrait img { transform:scale(1.045); }
+    .loma-story img:hover { filter:saturate(1.08); }
+  }
+  @supports (animation-timeline: view()) {
+    .loma-story img { animation: loma-photo-arrival linear both; animation-timeline:view(); animation-range:entry 0% entry 85%; }
+  }
+}

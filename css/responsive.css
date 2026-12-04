@@ -253,3 +253,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobile-only immersive destination cards. Desktop layout is unchanged. */
+@media (max-width: 767px) {
+  .destinations-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .destinations-grid .destination-card { aspect-ratio: auto; min-height: clamp(280px, 85vw, 440px); display: flex; align-items: flex-end; isolation: isolate; }
+  .destinations-grid .destination-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -1; }
+  .destinations-grid .destination-card-overlay { position: relative; inset: auto; width: 100%; min-height: 100%; padding: 5rem 1.25rem 1.5rem; background: linear-gradient(to bottom, transparent 0%, rgba(13,40,28,.35) 30%, rgba(13,40,28,.94) 85%); }
+  .destinations-grid .destination-card-title { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+  .destinations-grid .destination-card-desc { font-size: .95rem; color: #fff; }
+  .destinations-grid .destination-card-link { color: #fff; }
+  .destinations-grid .destination-card:focus-visible { outline: 3px solid #b86b45; outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .destination-card, .destination-card img { transition: none; } }
+
+@media(max-width:767px){
+.loma-destination-feature{display:flex!important;flex-direction:column!important;gap:0!important;align-items:stretch!important;min-width:0;width:100%}
+.loma-destination-feature .loma-destination-photo{order:0!important;position:relative;width:100%;aspect-ratio:4/3!important}
+.loma-destination-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 48%,#fff 100%);pointer-events:none}
+.loma-destination-feature .loma-destination-copy{order:1!important;position:relative;margin-top:-1.5rem;padding:0 1.25rem 1.5rem!important;min-width:0}
+.loma-destination-copy .btn{white-space:normal;max-width:100%;text-align:center}
+.header-container{gap:.5rem!important;min-width:0}
+.header-container:has(.loma-page-menu) .header-actions{display:none!important}
+}
+@media(max-width:1023px){
+.loma-page-menu summary{width:44px;height:44px;padding:10px!important;justify-content:center;border:0!important;background:transparent!important}
+.loma-page-menu summary::-webkit-details-marker{display:none}
+.loma-page-menu summary::marker{content:""}
+.loma-page-menu summary{font-size:0}
+.loma-page-menu summary:before{content:"";width:24px;height:2px;background:currentColor;box-shadow:0 -7px currentColor,0 7px currentColor}
+}
