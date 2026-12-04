@@ -476,8 +476,9 @@ document.addEventListener('DOMContentLoaded', initWhatsAppMicroInteraction);
     const credit=document.createElement('a');credit.href='https://www.exchangerate-api.com';credit.textContent='Rates by ExchangeRate-API';credit.rel='noopener noreferrer';
     box.append(label,select,status,credit);
     const main=document.querySelector('main'); const footer=document.querySelector('footer');
-    if(main)main.prepend(box);else if(footer)footer.before(box);else document.body.append(box);
+    if(/\/contact\.html$/.test(location.pathname)){ const target=document.querySelector('#lomaTripInquiryForm'); if(target)target.before(box);else if(main)main.append(box);else document.body.append(box); }
     select.addEventListener('change',()=>choose(select.value));
+    document.querySelectorAll('.loma-page-menu summary').forEach(el=>el.setAttribute('aria-label','Toggle mobile navigation'));
     let queued=false;
     observer=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render();});}});
     render(); choose(read(key)||'USD');
